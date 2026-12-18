@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR" data-raiz="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editor de ponteios · Viola em Cores</title>
+<meta name="description" content="Escreva ponteios de viola caipira numa tablatura em cores, nota a nota, e ouça na hora. Grátis, sem cadastro: o ponteio fica no seu aparelho e no link que você compartilha.">
+<meta name="author" content="Maurício Rocha">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1D1D1F">
+<link rel="canonical" href="https://violaemcores.com.br/ponteios/editor/">
+<meta property="og:url" content="https://violaemcores.com.br/ponteios/editor/">
+<meta property="og:site_name" content="Viola em Cores">
+<meta property="og:title" content="Editor de ponteios · Viola em Cores">
+<meta property="og:description" content="Escreva ponteios de viola caipira numa tablatura em cores, nota a nota, e ouça na hora. Grátis, sem cadastro: o ponteio fica no seu aparelho e no link que você compartilha.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://violaemcores.com.br/icones/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Viola em Cores: as 12 notas em cores sobre o braço da viola">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../icones/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../icones/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../css/estilo.css">
+<link rel="stylesheet" href="../../css/editor-ponteio.css">
+<script>document.documentElement.className+=" js";try{var t=localStorage.getItem("vc.tema");if(t==="claro"||t==="escuro")document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("vc.canhoto")==="1")document.documentElement.setAttribute("data-canhoto","")}catch(e){}</script>
+<script src="../../js/comum.js" defer></script>
+<script src="../../js/transpor.js" defer></script>
+<script src="../../js/ponteio.js" defer></script>
+<script src="../../js/importar-gp.js" defer></script>
+<script src="../../js/editor-ponteio.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-in">
+<a class="marca" href="../../"><img src="../../icones/favicon.svg" alt="" width="26" height="26">Viola em Cores</a>
+<form class="busca-topo" role="search" action="../../busca/" method="get">
+<input type="search" name="q" placeholder="Buscar acorde: Lá7, Bm…" aria-label="Buscar acorde (ex.: Lá7, A7, Si menor, Bm)" autocomplete="off">
+<button type="submit" aria-label="Buscar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15 15 6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+</form>
+<label class="afin-sel"><span class="sr">Afinação</span><select id="afinacao" title="Afinação da viola"><option value="cebolao-mi">Cebolão em Mi</option><option value="cebolao-re">Cebolão em Ré</option></select></label>
+<label class="afin-sel mao-sel"><span class="sr">Destro ou canhoto</span><select id="mao" title="Destro ou canhoto (diagramas e braço espelhados)"><option value="destro">Destro</option><option value="canhoto">Canhoto</option></select></label>
+<button class="botao-tema" id="tema" type="button" aria-label="Tema (trocar)"><svg class="ico ico-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17Z"/></svg><svg class="ico ico-claro" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="ico ico-escuro" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 6.8 6.8 0 0 0 20 14.5Z"/></svg></button>
+<a class="botao-apoie" href="../../apoie/" aria-label="Apoie o projeto"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 4.2 12.9a4.9 4.9 0 0 1 7.8-6.1 4.9 4.9 0 0 1 7.8 6.1Z"/></svg></a>
+<nav aria-label="Seções do site"><ul class="nav"><li><a href="../../dicionario/">Dicionário</a></li><li><a href="../../formas/">Formas</a></li><li><a href="../../tons/">Tons</a></li><li><a href="../../progressoes/">Progressões</a></li><li><a href="../../identificar/">Identificar</a></li><li><a href="../../treino/">Treino</a></li><li><a href="../../trilha/">Trilha</a></li><li><a href="../../ponteios/">Ponteios</a></li><li><a href="../../glossario/">Glossário</a></li><li><a href="../../downloads/">Downloads</a></li><li><a href="../../sobre/">Sobre</a></li><li><a href="../../apoie/" class="apoie">Apoie <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 4.2 12.9a4.9 4.9 0 0 1 7.8-6.1 4.9 4.9 0 0 1 7.8 6.1Z"/></svg></a></li></ul></nav>
+</div></header>
+<div class="cab"><div class="wrap"><h1>Editor de ponteios</h1><p class="sub">A tablatura do violeiro, em cores: escreva nota a nota e ouça</p></div></div>
+<main id="conteudo" class="wrap">
+<section class="ed" aria-labelledby="hEditor">
+<h2 id="hEditor" class="sr">Editor</h2>
+<div class="ed-barra">
+<label><span class="rot">Nome</span><input class="ed-nome" id="edNome" type="text" maxlength="60" placeholder="Meu ponteio" autocomplete="off" spellcheck="false"></label>
+<label><span class="rot">Compasso</span><select id="edCompasso" aria-label="Compasso"><option value="2-4">2/4</option><option value="4-4">4/4</option><option value="3-4">3/4</option><option value="6-8">6/8</option></select></label>
+<label><span class="rot">Tom</span><select id="edTom" aria-label="Tom (opcional: avisa as notas fora dele)"><option value="">Sem tom</option></select></label>
+<label class="ed-andamento"><span class="rot">Andamento</span><input id="edAndamento" type="range" min="30" max="240" step="1" value="80" aria-label="Andamento, semínimas por minuto"><output id="edAndamentoValor" for="edAndamento">♩ = 80</output></label>
+<div class="ed-afin" role="group" aria-label="Afinação"><button type="button" id="edAfMi" aria-pressed="true">Mi</button><button type="button" id="edAfRe" aria-pressed="false">Ré</button></div>
+</div>
+<p class="ed-passo-rot rot">1. Toque na grade</p>
+<div class="ed-fixo">
+<div class="ed-tab">
+<div class="ed-rotulos" id="edRotulos" aria-hidden="true"></div>
+<div class="ed-rolagem" id="edRolagem"><div class="ed-grade" id="edGrade" role="grid" aria-label="Tablatura: os pares nas linhas (1º em cima), o tempo nas colunas" aria-describedby="edGuia"></div></div>
+</div>
+<p class="ed-guia" id="edGuia" aria-live="polite">Vai entrar no <b>par 1 (Mi)</b>, compasso 1, tempo 1, como <b>colcheia</b>.</p>
+</div>
+<div class="ed-passos">
+<div class="ed-passo"><span class="rot">2. Quanto dura</span>
+<div class="ed-duracoes" id="edDuracoes" role="group" aria-label="Quanto a nota dura"></div></div>
+<div class="ed-passo"><span class="rot">3. Digite a casa</span>
+<div class="ed-teclado" id="edTeclado" role="group" aria-label="Casa"></div></div>
+<div class="ed-passo ed-tecnica"><span class="rot">4. Técnica (se quiser) <button type="button" class="ed-ajuda" id="edTecAjuda" aria-expanded="false" aria-controls="edTecCaixa" aria-label="O que é cada técnica, com um exemplo para ouvir">?</button></span>
+<div class="ed-tecnicas" role="group" aria-label="Técnica da nota de chegada" aria-describedby="edTecGuia edTecMotivo">
+<button type="button" class="ed-tec" id="edTec_martelo" aria-pressed="false" aria-disabled="true" aria-keyshortcuts="H">Martelo <kbd>H</kbd></button>
+<button type="button" class="ed-tec" id="edTec_puxado" aria-pressed="false" aria-disabled="true" aria-keyshortcuts="P">Puxado <kbd>P</kbd></button>
+<button type="button" class="ed-tec" id="edTec_arrasto" aria-pressed="false" aria-disabled="true" aria-keyshortcuts="S">Arrasto <kbd>S</kbd></button>
+<button type="button" class="ed-tec" id="edTec_vibrato" aria-pressed="false" aria-disabled="true" aria-keyshortcuts="V">Vibrato <kbd>V</kbd></button>
+<button type="button" class="ed-tec" id="edTec_sem" aria-disabled="true">Sem técnica</button>
+</div>
+<p class="ed-tec-guia" id="edTecGuia">Escolha uma nota na grade (ou digite uma): a técnica fica na <b>nota de chegada</b>.</p>
+<p class="ed-tec-motivo suave" id="edTecMotivo"></p>
+<div class="ed-tec-caixa" id="edTecCaixa" hidden>
+<ul>
+<li><b>Martelo</b> (M no arco): o dedo cai na casa mais alta e ela soa, sem tocar a corda de novo. Só sobe, no mesmo
+par, colada na nota de antes. <button type="button" class="btn sec" data-exemplo="martelo">▶ Ouvir (casa 2 → 4)</button></li>
+<li><b>Puxado</b> (P no arco): o dedo sai puxando a corda e soa a casa mais baixa, ou a corda solta. Só desce, no mesmo
+par, colada na nota de antes. <button type="button" class="btn sec" data-exemplo="puxado">▶ Ouvir (casa 4 → 2)</button></li>
+<li><b>Arrasto</b> (a escadinha de cores, com a seta): o dedo escorrega pela corda da casa de antes até a nova, sobe ou
+desce, no mesmo par, colada na nota de antes; nunca sai nem chega na corda solta. <button type="button" class="btn sec" data-exemplo="arrasto">▶ Ouvir (casa 4 → 7)</button></li>
+<li><b>Vibrato</b> (a ondinha no lugar da barrinha): a nota balança. Em qualquer nota presa, também junto com as outras
+três. <button type="button" class="btn sec" data-exemplo="vibrato">▶ Ouvir (casa 7)</button></li>
+</ul>
+<p class="suave">Os exemplos tocam no 1º par, no andamento escolhido.</p>
+</div></div>
+<div class="ed-acoes">
+<button class="btn sec" type="button" id="edPausa">Pausa</button>
+<button class="btn sec" type="button" id="edApagar">⌫ Apagar</button>
+<button class="btn sec" type="button" id="edDesfazer">Desfazer</button>
+<button class="btn sec" type="button" id="edLimpar">Limpar</button>
+<button class="btn ed-tocar" type="button" id="edOuvir" aria-pressed="false">▶ Ouvir</button>
+</div>
+</div>
+<div class="ed-importacao" id="edImportacao" aria-live="polite"></div>
+<div class="ed-avisos" id="edAvisos" aria-live="polite"></div>
+<p class="ed-recado suave" id="edRecado" role="status"></p>
+</section>
+<section class="ed-meus" aria-labelledby="hMeus">
+<h2 id="hMeus">Meus ponteios</h2>
+<p><button class="btn" type="button" id="edGuardar">Guardar</button>
+<button class="btn sec" type="button" id="edCopiar">Copiar o link</button>
+<button class="btn sec" type="button" id="edQR" aria-expanded="false" aria-controls="edQRCaixa">QR para o celular</button>
+<button class="btn sec" type="button" id="edNovo">Novo</button>
+<button class="btn sec" type="button" id="edExemplo">Começar de um exemplo</button>
+<button class="btn sec" type="button" id="edAbrirGP">Abrir do Guitar Pro</button>
+<input type="file" id="edArquivo" accept=".gp,.gp3,.gp4,.gp5,.gpx" hidden></p>
+<div class="ed-qr" id="edQRCaixa" hidden></div>
+<p class="suave" id="edMeusVazio">Nenhum ponteio guardado ainda.</p>
+<ul id="edMeus"></ul>
+<p class="suave">Os seus ponteios ficam só neste aparelho. O link leva o ponteio dentro do próprio endereço, depois do
+<code>#</code>, que o navegador nunca envia a servidor nenhum: quem abre o link vê e ouve o ponteio, e nada fica guardado
+em lugar nenhum fora do aparelho.</p>
+<p>Para ouvir ponteios prontos e abrir um deles aqui, veja <a href="../">Ponteios</a>.</p>
+</section>
+<section aria-labelledby="hComo">
+<h2 id="hComo">Como escrever</h2>
+<ul>
+<li>As linhas são os pares, o <b>1º em cima</b>; as colunas são o tempo, em semicolcheias. O compasso é escolhido no
+alto: 2/4, 4/4 ou 3/4 (cada tempo, uma semínima, com quatro semicolcheias) ou 6/8 (dois tempos de três colcheias; o
+andamento é contado na semínima pontuada, ♩.). A barrinha embaixo do número mostra quanto a nota dura.</li>
+<li>Cada par é uma voz: escreva a melodia num par, pule para outro (a baixaria, por exemplo) e volte de onde parou; é só
+tocar na casa da grade. Notas na mesma coluna, em pares diferentes, soam juntas.</li>
+<li><b>Pausa</b> avança sem nota. <b>⌫ Apagar</b> apaga a nota da casa escolhida (ou a anterior do mesmo par).</li>
+<li>No computador: os números digitam a casa (1 e 2 seguidos = casa 12), as setas andam, Backspace e Delete apagam,
+<kbd>+</kbd> e <kbd>-</kbd> mudam a duração, <kbd>H</kbd> <kbd>P</kbd> <kbd>S</kbd> <kbd>V</kbd> põem a técnica,
+Ctrl+Z desfaz, a barra de espaço ouve.</li>
+<li><b>Técnica</b>: <b>Martelo</b>, <b>Puxado</b> e <b>Arrasto</b> ligam uma nota à de antes no mesmo par, sem tocar
+a corda de novo; o <b>Vibrato</b> faz a nota balançar. A técnica fica na nota de chegada: escolha a nota na grade (ou
+digite a casa e aperte a letra logo depois). A mesma letra de novo tira; <b>Sem técnica</b> tira tudo. O botão que não
+pode naquela nota fica apagado, com o motivo escrito embaixo. Se você apagar ou mudar a nota de antes e a técnica
+deixar de valer, ela sai com um aviso, e o Desfazer volta como estava.</li>
+<li>O tom é opcional: com ele, o editor avisa as notas que ficam fora (sem proibir: o cromatismo é seu).</li>
+<li><b>Abrir do Guitar Pro</b> lê um arquivo .gp3, .gp4, .gp5, .gpx ou .gp com uma trilha de viola no Cebolão em Mi
+ou em Ré. O arquivo é lido aqui mesmo, no seu aparelho, e não é enviado a lugar nenhum. Martelo, puxado, arrasto e
+vibrato entram como técnicas; o que o editor ainda não escreve (o arrasto de entrada ou de saída, a ligadura que
+atravessa a barra, bend e harmônico) entra sem o efeito, com um aviso; tercina e apojatura ainda não entram.</li>
+<li><b>QR para o celular</b> mostra o link do ponteio num QR: aponte a câmera do celular. Com o app Viola em Cores, o
+ponteio abre nele, para tocar junto e guardar em Meus ponteios; sem o app, abre aqui no navegador. Um ponteio longo
+demais para o QR vai pelo <b>Copiar o link</b> (mande para você mesmo e toque no link no celular).</li>
+</ul>
+</section>
+<noscript><p class="aviso">O editor funciona no navegador: ative o JavaScript.</p></noscript>
+</main>
+<footer class="rodape"><div class="wrap">
+Viola em Cores · <a href="../../sobre/#direitos">© 2026 Maurício Rocha, todos os direitos reservados</a> ·
+<a href="../../sobre/">Sobre</a> · <a href="../../privacidade/">Privacidade</a> · <a href="../../glossario/">Glossário</a> ·
+<a href="../../apoie/">Apoie o projeto</a><br>
+Viola caipira em <span data-afin="nome">cebolão em Mi</span>: <span data-afin="pares">5º par Si · 4º Mi · 3º Sol# · 2º Si · 1º Mi</span>.
+</div></footer>
+</body>
+</html>

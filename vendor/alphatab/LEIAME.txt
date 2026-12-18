@@ -1,0 +1,10 @@
+alphaTab 1.9.0 (https://www.alphatab.net/, código-fonte em https://github.com/CoderLine/alphaTab)
+Licença: Mozilla Public License 2.0 (LICENSE.txt, ao lado). Copyright (c) Daniel Kuschny and Contributors.
+
+O arquivo alphaTab.min.js é o dist/alphaTab.min.js do pacote npm @coderline/alphatab@1.9.0, sem nenhuma
+modificação (SHA-256 79011262ce4deb27dfc821c7fb6605a7e7ee49c6c6e01e2288e341e47f109c58). O código-fonte
+correspondente está no repositório acima, na tag v1.9.0.
+
+O Viola em Cores usa só o leitor de arquivos do Guitar Pro (importer.ScoreLoader), no navegador, quando o
+usuário escolhe "Abrir do Guitar Pro" no editor de ponteios: o arquivo é lido no aparelho e não é enviado a
+servidor nenhum. Nenhuma partitura é desenhada pela alphaTab.

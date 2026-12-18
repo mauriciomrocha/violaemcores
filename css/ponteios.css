@@ -1,0 +1,21 @@
+/* Viola em Cores 2.6 (etapa 5): a página ponteios/. A grade do editor (css/editor-ponteio.css), aqui só para ler e
+   ouvir: escrita no HTML (aparece sem JavaScript), a altura reservada pelo .ed-tab. No canhoto, espelhada pelo CSS
+   (direction: rtl na rolagem: o tempo da direita para a esquerda, a rolagem começa no fim da direita), sem o JS
+   redesenhar. Os controles que só funcionam com JavaScript aparecem pela classe js, posta antes da 1ª pintura. */
+.tp-ponteio, .tp-premium { --col:40px; --linhaH:46px; --topoH:22px; margin:28px 0; }
+.tp-ponteio h2 { margin-bottom:4px; }
+.tp-meta { margin-top:0; }
+html:not(.js) .tp-so-js { display:none; }
+.tp-barra { display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; margin:12px 0; }
+.tp-barra label { display:flex; align-items:center; gap:6px; min-height:44px; }
+.tp-andamento input[type=range] { width:120px; accent-color:var(--botao); }
+.tp-andamento output { min-width:3.6em; font-variant-numeric:tabular-nums; }
+.tp-repetir input { width:22px; height:22px; accent-color:var(--botao); }
+.tp-ouvir { min-width:120px; }
+.tp-ponteio .ed-cel { cursor:default; }
+.tp-ponteio .ed-rolagem:focus-visible { outline:3px solid var(--foco); outline-offset:-3px; }
+[data-canhoto] .tp-ponteio .ed-rolagem { direction:rtl; }
+.tp-lista { list-style:none; padding:0; }
+.tp-lista li { padding:8px 0; border-bottom:1px solid var(--linha); }
+@media (max-width:600px) { .tp-ponteio { --col:34px; --linhaH:44px; } }
+@media print { .tp-barra { display:none; } }

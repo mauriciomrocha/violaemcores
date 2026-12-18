@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.mauriciomrocha.violaemcores",
+      "sha256_cert_fingerprints": [
+        "E4:9C:BD:DD:6F:C5:0A:B5:0D:93:CD:F4:A8:44:D0:31:B3:37:66:15:89:CF:2C:EB:54:C8:A6:46:91:DF:54:FB",
+        "0A:5B:BA:DF:89:25:EB:06:14:17:3C:52:31:1E:5A:61:F1:7A:4F:D0:54:1C:64:1C:6E:2A:65:BE:DC:BE:0B:BF"
+      ]
+    }
+  }
+]

@@ -1,0 +1,176 @@
+/* Viola em Cores 2.6: o editor de ponteios (ponteios/editor/). A tablatura do papel, em cores: uma grade por tempo
+   (2/4, coluna = semicolcheia), o 1º par em cima; a casa numa etiqueta com o fundo na cor da nota e o texto AA, a
+   barrinha embaixo mostra quanto a nota dura. No canhoto, espelhada como o tocador do app (o tempo da direita para a
+   esquerda, os nomes dos pares à direita). Só com JavaScript (classe js): sem ele, o aviso do noscript.
+   Acabamento visual (17/12): um fundo só, o cabeçalho e os blocos como cartões; o destaque em grafite (a cor da tinta
+   do site, fora da paleta das 12 notas: cor de nota na seleção pareceria uma nota), com contorno grosso; alvos de
+   48 px; o botão que não pode, legível (texto suave, borda tracejada). */
+.ed { --col:44px; --linhaH:46px; --topoH:22px; --ed-real:var(--tinta); --ed-sombra:0 1px 2px rgba(0,0,0,.06), 0 2px 8px rgba(0,0,0,.04); }
+:root[data-theme="escuro"] .ed, :root[data-theme="escuro"] .ed-meus { --ed-sombra:none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="claro"]) .ed, :root:not([data-theme="claro"]) .ed-meus { --ed-sombra:none; } }
+html:not(.js) .ed, html:not(.js) .ed-meus { display:none; }
+
+/* a página: um fundo só; o cabeçalho num cartão como os blocos */
+body:has(.ed) .cab { background:none; border-bottom:0; padding:16px 0 0; }
+body:has(.ed) .cab .wrap { max-width:none; margin:0 max(16px, calc((100% - 1088px) / 2)); padding:14px 18px 12px;
+  background:var(--papel); border:1px solid var(--linha); border-radius:16px; box-shadow:var(--ed-sombra); }
+body:has(.ed) main { padding-top:12px; }
+
+/* os dados do ponteio */
+.ed-barra { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; margin:0 0 12px; padding:10px 14px;
+  background:var(--papel); border:1px solid var(--linha); border-radius:16px; box-shadow:var(--ed-sombra); }
+.ed-barra label { display:flex; align-items:center; gap:8px; }
+.ed-nome { min-height:48px; padding:6px 12px; border-radius:10px; border:1px solid var(--linha); background:var(--fundo);
+  width:15em; max-width:100%; }
+.ed-barra select { min-height:48px; padding:6px 10px; border-radius:10px; border:1px solid var(--linha); background:var(--fundo); }
+.ed-andamento input[type=range] { width:130px; height:48px; margin:0; accent-color:var(--ed-real); }
+.ed-andamento output { min-width:3.4em; font-variant-numeric:tabular-nums; font-weight:600; }
+.ed-afin { display:inline-flex; border:1px solid var(--linha); border-radius:10px; overflow:hidden; margin-left:auto; }
+.ed-afin button { min-height:48px; min-width:52px; border:0; background:var(--fundo); cursor:pointer; padding:6px 14px; }
+.ed-afin button + button { border-left:1px solid var(--linha); }
+.ed-afin button[aria-pressed="true"] { background:var(--botao); color:var(--botao-texto); font-weight:700; }
+
+/* a tablatura: altura reservada (sem pulo quando o JS desenha) */
+.ed-tab { display:flex; background:var(--papel); border:1px solid var(--linha); border-radius:16px; overflow:hidden;
+  height:calc(var(--topoH) + 5 * var(--linhaH) + 22px); box-shadow:var(--ed-sombra); }
+[data-canhoto] .ed-tab { flex-direction:row-reverse; }
+.ed-rotulos { flex:none; width:52px; padding-top:var(--topoH); border-right:1px solid var(--linha); background:var(--fundo); }
+[data-canhoto] .ed-rotulos { border-right:0; border-left:1px solid var(--linha); }
+.ed-rotulos div { height:var(--linhaH); display:flex; flex-direction:column; align-items:center; justify-content:center;
+  font-weight:700; font-size:.85rem; line-height:1.1; }
+.ed-rotulos small { font-weight:500; color:var(--suave); font-size:.72rem; }
+.ed-rolagem { flex:1; min-width:0; overflow-x:auto; overflow-y:hidden; scrollbar-width:thin;
+  scrollbar-color:color-mix(in srgb, var(--suave) 55%, transparent) transparent; }
+.ed-rolagem::-webkit-scrollbar { height:10px; }
+.ed-rolagem::-webkit-scrollbar-track { background:transparent; }
+.ed-rolagem::-webkit-scrollbar-thumb { background:color-mix(in srgb, var(--suave) 45%, transparent); border-radius:5px;
+  border:2px solid var(--papel); }
+.ed-rolagem::-webkit-scrollbar-thumb:hover { background:var(--suave); }
+.ed-grade { position:relative; display:grid; grid-auto-flow:row; grid-template-rows:var(--topoH) repeat(5, var(--linhaH));
+  outline:none; }
+.ed-grade:focus-visible { box-shadow:inset 0 0 0 3px var(--foco); }
+.ed-fila { display:contents; }
+.ed-num { font-size:.72rem; font-weight:700; color:var(--suave); padding:3px 0 0 4px; white-space:nowrap; }
+[data-canhoto] .ed-num { text-align:right; padding:3px 4px 0 0; }
+.ed-cel { position:relative; width:var(--col); height:var(--linhaH); cursor:pointer; display:flex; align-items:center;
+  justify-content:center; }
+.ed-cel::before { content:""; position:absolute; left:0; right:0; top:50%; height:1px; background:var(--corda); opacity:.55; }
+.ed-cel.tempo { box-shadow:inset -1px 0 0 color-mix(in srgb, var(--grade) 60%, transparent); }
+.ed-cel.barra { box-shadow:inset -2px 0 0 var(--grade); }
+.ed-cel.sub { box-shadow:inset -1px 0 0 color-mix(in srgb, var(--linha) 70%, transparent); }   /* 6/8: as colcheias */
+[data-canhoto] .ed-cel.sub { box-shadow:inset 1px 0 0 color-mix(in srgb, var(--linha) 70%, transparent); }
+[data-canhoto] .ed-cel.tempo { box-shadow:inset 1px 0 0 color-mix(in srgb, var(--grade) 60%, transparent); }
+[data-canhoto] .ed-cel.barra { box-shadow:inset 2px 0 0 var(--grade); }
+.ed-cel.coluna { background:color-mix(in srgb, var(--ed-real) 6%, transparent); }
+.ed-cel.sel { background:color-mix(in srgb, var(--ed-real) 10%, transparent); outline:3px solid var(--ed-real); outline-offset:-3px;
+  border-radius:6px; z-index:3; box-shadow:inset 0 0 0 5px var(--papel); }
+/* a etiqueta: compacta, o fundo na cor da nota e o texto pela coluna AA da paleta */
+.ed-et { position:relative; z-index:2; min-width:20px; height:20px; padding:0 3px; border-radius:5px; font-size:.8rem;
+  font-weight:800; line-height:20px; text-align:center; font-variant-numeric:tabular-nums;
+  box-shadow:0 0 0 1px rgba(0,0,0,.35); }
+.ed-dur { position:absolute; z-index:1; left:calc(50% - 10px); bottom:8px; height:4px; border-radius:2px;
+  box-shadow:0 0 0 1px rgba(0,0,0,.25); pointer-events:none; }
+[data-canhoto] .ed-dur { left:auto; right:calc(50% - 10px); }
+.ed-cel.acesa .ed-et { transform:scale(1.25); box-shadow:0 0 0 2px var(--tinta), 0 0 10px 2px var(--tinta); }
+.ed-cursor { position:absolute; top:0; bottom:0; width:2px; background:var(--tinta); z-index:4; pointer-events:none;
+  box-shadow:0 0 8px 1px var(--tinta); }
+/* a dica da grade vazia: um selo entre o 2º e o 3º par (sem linha atrás), centrado na parte visível da grade */
+.ed-dica { position:absolute; left:0; top:calc(var(--topoH) + 2 * var(--linhaH)); transform:translateY(-50%);
+  width:min(100%, calc(min(100vw, 1120px) - 104px)); display:flex; justify-content:center; padding:0 12px;
+  text-align:center; pointer-events:none; z-index:1; }
+[data-canhoto] .ed-dica { left:auto; right:0; }
+.ed-dica span { display:inline-block; max-width:34em; background:var(--fundo); color:var(--tinta); border:1px solid var(--linha);
+  padding:6px 14px; border-radius:999px; font-size:.85rem; line-height:1.35; box-shadow:0 1px 4px rgba(0,0,0,.08); }
+
+/* a linha de status: uma faixa com a borda na cor de destaque */
+.ed-guia { margin:10px 0 0; min-height:3.2em; padding:10px 14px 10px 12px; background:var(--papel);
+  border:1px solid var(--linha); border-left:4px solid var(--ed-real); border-radius:10px; line-height:1.45; }
+/* a grade e a frase-guia ficam à vista enquanto se rola até as durações e o teclado (no celular, em pé) */
+.ed-fixo { position:sticky; top:0; z-index:5; background:var(--fundo); padding:4px 0 10px; }
+@media (min-height:900px) and (min-width:900px) { .ed-fixo { position:static; } }
+
+/* os passos: cada um num cartão com o título em destaque; o 1º (a grade) é o título logo acima dela */
+.ed-passo-rot { display:flex; align-items:center; margin:2px 2px 6px; text-transform:none; letter-spacing:0;
+  font-size:.95rem; font-weight:700; color:var(--tinta); }
+.ed-passo-rot::before { content:""; width:4px; height:1.1em; margin-right:8px; border-radius:2px; background:var(--ed-real); }
+.ed-passos { display:flex; flex-wrap:wrap; gap:12px; align-items:stretch; margin-top:4px; }
+.ed-passo { flex:1 1 300px; padding:12px 14px 14px; background:var(--papel); border:1px solid var(--linha); border-radius:16px;
+  box-shadow:var(--ed-sombra); }
+.ed-passo .rot { display:flex; align-items:center; flex-wrap:wrap; gap:4px; margin-bottom:10px; text-transform:none;
+  letter-spacing:0; font-size:.95rem; font-weight:700; color:var(--tinta); }
+.ed-passo .rot::before { content:""; width:4px; height:1.1em; margin-right:6px; border-radius:2px; background:var(--ed-real); }
+.ed-duracoes { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:6px; }
+.ed-duracao { min-height:56px; padding:8px 10px; border-radius:10px; border:1px solid var(--linha);
+  background:var(--fundo); cursor:pointer; display:flex; flex-direction:column; align-items:flex-start; justify-content:center;
+  gap:6px; font-size:.85rem; text-align:left; line-height:1.2; }
+.ed-duracao i { display:block; height:4px; border-radius:2px; background:currentColor; }
+.ed-duracao[aria-pressed="true"] { background:var(--botao); color:var(--botao-texto); border-color:var(--botao); font-weight:700; }
+.ed-duracao:disabled { cursor:not-allowed; color:var(--suave); border-style:dashed; background:transparent; }
+.ed-teclado { display:grid; grid-template-columns:repeat(6, minmax(48px, 1fr)); gap:6px; }
+.ed-tecla { min-height:48px; border-radius:10px; border:1px solid var(--linha); background:var(--fundo); cursor:pointer;
+  font-weight:700; font-size:1.05rem; font-variant-numeric:tabular-nums; }
+.ed-tecla:hover, .ed-duracao:not(:disabled):not([aria-pressed="true"]):hover,
+.ed-tec:not([aria-disabled="true"]):not([aria-pressed="true"]):hover { border-color:var(--ed-real); }
+/* 2.8: a técnica da nota (o botão que não pode fica com o texto suave e a borda tracejada, legível; o motivo embaixo) */
+.ed-tecnica { flex:1 1 100%; }
+.ed-ajuda { position:relative; min-width:32px; min-height:32px; margin-left:6px; border-radius:50%; border:1px solid var(--linha);
+  background:var(--fundo); cursor:pointer; font-weight:800; }
+.ed-ajuda::after { content:""; position:absolute; inset:-8px; }                    /* o alvo de toque com 48 px */
+.ed-tecnicas { display:flex; flex-wrap:wrap; gap:6px; }
+.ed-tec { min-height:48px; padding:6px 14px; border-radius:10px; border:1px solid var(--linha); background:var(--fundo);
+  cursor:pointer; font-size:.9rem; }
+.ed-tec kbd { font-size:.75rem; margin-left:6px; padding:1px 5px; border-radius:4px; border:1px solid currentColor;
+  font-family:inherit; font-weight:600; }
+.ed-tec[aria-pressed="true"] { background:var(--botao); color:var(--botao-texto); border-color:var(--botao); font-weight:700; }
+.ed-tec[aria-disabled="true"] { cursor:not-allowed; color:var(--suave); background:transparent; border-style:dashed; }
+.ed-tec-guia { margin:10px 0 2px; min-height:2.6em; }
+.ed-tec-motivo { margin:0; min-height:1.4em; font-size:.88rem; }
+.ed-tec-caixa { margin-top:10px; padding:8px 14px; border:1px solid var(--linha); border-radius:12px; background:var(--fundo); }
+.ed-tec-caixa li { margin:6px 0; }
+.ed-tec-caixa .btn { margin-left:4px; min-height:48px; }
+.ed-avisos .tirada { font-weight:600; }
+.ed-marcas { position:absolute; left:0; top:0; z-index:3; pointer-events:none; overflow:visible; }
+.ed-selo { fill:var(--papel); stroke:var(--tinta); stroke-width:1; }
+.ed-arco { fill:none; stroke:var(--tinta); stroke-width:1.6; stroke-linecap:round; }
+.ed-traco { fill:none; stroke:var(--tinta); stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; }
+.ed-letra { fill:var(--tinta); font-size:9.5px; font-weight:700; text-anchor:middle; }
+.ed-degrau { stroke:var(--papel); stroke-width:.8; }
+.ed-dur.vib { background:transparent !important; box-shadow:none; }
+
+/* a barra de ações: as de edição juntas, o Ouvir como principal à direita */
+.ed-acoes { flex:1 1 100%; display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:10px 12px;
+  background:var(--papel); border:1px solid var(--linha); border-radius:16px; box-shadow:var(--ed-sombra); }
+.ed-acoes .btn { min-height:48px; }
+.ed-acoes .btn.sec { background:var(--fundo); }
+.ed-acoes .btn:disabled { cursor:not-allowed; color:var(--suave); border-style:dashed; background:transparent; }
+.ed-tocar { min-width:140px; margin-left:auto; font-size:1.05rem; }
+[data-canhoto] .ed-tocar { margin-left:auto; }
+.ed-avisos { margin-top:12px; }
+.ed-importacao .aviso { position:relative; padding-right:52px; }
+.ed-importacao .fechar { position:absolute; top:0; right:0; min-width:48px; min-height:48px; border:0; background:none;
+  color:inherit; cursor:pointer; font-size:1.1rem; }
+.ed-avisos .erro { color:var(--erro); font-weight:600; }
+.ed-recado { min-height:1.6em; margin:10px 2px 0; }
+
+/* Meus ponteios: um cartão como os de cima */
+.ed-meus { margin-top:20px; padding:4px 18px 10px; background:var(--papel); border:1px solid var(--linha); border-radius:16px;
+  box-shadow:var(--ed-sombra); }
+.ed-meus h2 { margin-top:.8em; }
+.ed-meus .btn { min-height:48px; margin:0 2px 6px 0; }
+.ed-meus .btn:disabled { cursor:not-allowed; color:var(--suave); border-style:dashed; background:transparent; }
+.ed-meus ul { list-style:none; padding:0; margin:8px 0; }
+.ed-qr { margin:8px 0 12px; }
+.ed-qr .qr { display:block; width:min(100%, 320px); height:auto; }
+.ed-meus li { display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; padding:8px 0; border-bottom:1px solid var(--linha); }
+.ed-meus li b { margin-right:auto; }
+@media (max-width:600px) {
+  .ed { --col:36px; --linhaH:44px; }
+  .ed-barra { padding:10px; gap:8px 10px; }
+  .ed-afin { margin-left:0; }
+  .ed-passo { flex-basis:100%; padding:10px 10px 12px; }
+  .ed-teclado { width:100%; }
+  .ed-tocar { flex:1 1 100%; margin-left:0; }
+  .ed-meus { padding:2px 12px 8px; }
+  .ed-passo-rot { display:flex; }                                 /* o .rot comum some no celular; este fica */
+}
+@media print { .ed-passos, .ed-meus, .ed-barra { display:none; } }
